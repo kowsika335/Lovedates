@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moonlit – Meet People Who Love What You Love</title>
+<meta name="description" content="Moonlit is a dating space that matches you with people who share your favourite hobbies, lifestyle, music, food, travel and goals." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+            400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+            800: '#1e40af', 900: '#1e3a8a', 950: '#0f1f5c'
+          },
+          ice: '#f5f9ff'
+        },
+        fontFamily: {
+          heading: ['Poppins', 'sans-serif'],
+          body: ['Inter', 'sans-serif']
+        },
+        boxShadow: {
+          soft: '0 10px 30px -10px rgba(37, 99, 235, 0.25)'
+        }
+      }
+    }
+  };
+</script>
+
+<script>
+  window.FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#93c5fd"/></linearGradient></defs>' +
+    '<rect width="600" height="400" fill="url(#g)"/>' +
+    '<circle cx="300" cy="170" r="48" fill="#ffffff" opacity="0.85"/>' +
+    '<path d="M300 150c-8-14-30-8-30 8 0 14 18 26 30 36 12-10 30-22 30-36 0-16-22-22-30-8z" fill="#2563eb"/>' +
+    '<text x="300" y="275" font-family="Arial, sans-serif" font-size="22" fill="#1e40af" text-anchor="middle">Moonlit</text>' +
+    '</svg>'
+  );
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
+  .section-view { display: none; }
+  .section-view.active { display: block; animation: fadeUp .45s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-bg {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(147,197,253,.55), transparent 45%),
+      radial-gradient(circle at 85% 10%, rgba(191,219,254,.9), transparent 40%),
+      linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+  }
+  .nav-link.active { color: #1d4ed8; background: #dbeafe; }
+  .chip-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; box-shadow: 0 8px 18px -8px rgba(37,99,235,.7); }
+  .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 35px -15px rgba(37,99,235,.35); }
+  .float-slow { animation: floaty 6s ease-in-out infinite; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,.35); border-color: #3b82f6; }
+  .toast { transform: translateY(20px); opacity: 0; pointer-events: none; transition: all .3s ease; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+
+<body class="bg-white text-slate-700 antialiased min-h-screen flex flex-col">
+
+<!-- ============ NAVBAR ============ -->
+<header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-brand-100">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <button data-nav="home" class="flex items-center gap-2" aria-label="Moonlit home">
+      <span class="w-9 h-9 rounded-xl bg-brand-600 grid place-items-center text-white shadow-soft">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2.1 0 3.4 1.1 4 2.2h.1C10.7 6.1 12 5 14.1 5c3.4 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z" transform="translate(1 0)"/></svg>
+      </span>
+      <span class="font-heading font-bold text-xl text-brand-900">Moon<span class="text-brand-500">lit</span></span>
+    </button>
+
+    <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+      <button data-nav="home" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:bg-brand-50 transition">Home</button>
+      <button data-nav="discover" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:bg-brand-50 transition">Discover</button>
+      <button data-nav="connect" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:bg-brand-50 transition">Find My Match</button>
+      <button data-nav="about" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:bg-brand-50 transition">About</button>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button data-nav="connect" class="hidden sm:inline-flex bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-soft transition">Get Matched</button>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-brand-50" aria-label="Open menu" aria-expanded="false">
+        <svg class="w-6 h-6 text-brand-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-brand-100 bg-white px-4 pb-4 pt-2">
+    <button data-nav="home" class="nav-link block w-full text-left px-4 py-3 rounded-xl font-medium">Home</button>
+    <button data-nav="discover" class="nav-link block w-full text-left px-4 py-3 rounded-xl font-medium">Discover</button>
+    <button data-nav="connect" class="nav-link block w-full text-left px-4 py-3 rounded-xl font-medium">Find My Match</button>
+    <button data-nav="about" class="nav-link block w-full text-left px-4 py-3 rounded-xl font-medium">About</button>
+  </div>
+</header>
+
+<main class="flex-1">
+
+<!-- ============ 1. HOME ============ -->
+<section id="home" class="section-view active">
+  <div class="hero-bg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 bg-white border border-brand-200 text-brand-700 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-brand-500"></span> Dating built on shared favourites
+        </span>
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-brand-950">
+          Fall for someone who <span class="text-brand-600">loves what you love.</span>
+        </h1>
+        <p class="mt-5 text-lg text-slate-600 max-w-xl">
+          Skip the awkward small talk. Moonlit connects you with people who share your hobbies, music, food, travel dreams and relationship goals — so every first hello already has something in common.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button data-nav="connect" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-7 py-3.5 rounded-full shadow-soft transition">Find My Match</button>
+          <button data-nav="discover" class="bg-white border border-brand-200 hover:border-brand-400 text-brand-700 font-semibold px-7 py-3.5 rounded-full transition">Explore Interests</button>
+        </div>
+        <div class="mt-8 flex items-center gap-4 text-sm text-slate-500">
+          <div class="flex -space-x-2">
+            <img src="https://picsum.photos/seed/moon-a/80/80" alt="Member" class="w-9 h-9 rounded-full border-2 border-white object-cover" onerror="this.onerror=null;this.src=window.FALLBACK_IMG" />
+            <img src="https://picsum.photos/seed/moon-b/80/80" alt="Member" class="w-9 h-9 rounded-full border-2 border-white object-cover" onerror="this.onerror=null;this.src=window.FALLBACK_IMG" />
+            <img src="https://picsum.photos/seed/moon-c/80/80" alt="Member" class="w-9 h-9 rounded-full border-2 border-white object-cover" onerror="this.onerror=null;this.src=window.FALLBACK_IMG" />
+          </div>
+          <span>Thousands of shared-interest connections made</span>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -top-6 -left-6 w-40 h-40 bg-brand-200 rounded-full blur-3xl opacity-70"></div>
+        <div class="relative grid grid-cols-2 gap-4">
+          <img src="https://picsum.photos/seed/moonlit-travel/500/640" alt="Couple travelling together" class="rounded-3xl shadow-soft object-cover h-64 sm:h-72 w-full float-slow" onerror="this.onerror=null;this.src=window.FALLBACK_IMG" />
+          <img src="https://picsum.photos/seed/moonlit-coffee/500/640" alt="Coffee date" class="rounded-3xl shadow-soft object-cover h-64 sm:h-72 w-full mt-10" onerror="this.onerror=null;this.src=window.FALLBACK_IMG" />
+        </div>
+        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-soft px-5 py-3 flex items-center gap-3 border border-brand-100">
+          <span class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 grid place-items-center font-bold">92%</span>
+          <div>
+            <p class="text-sm font-semibold text-brand-900">Interest match</p>
+            <p class="text-xs text-slate-500">Coffee • Hiking • Indie music</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold text-brand-950">How Moonlit finds your people</h2>
+      <p class="mt-3 text-slate-600">Three simple steps from "hello" to a connection that actually clicks.</p>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card-hover bg-white border border-brand-100 rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 grid place-items-center text-2xl">🎧</div>
+        <h3 class="mt-4 font-semibold text-lg text-brand-900">Pick your favourites</h3>
+        <p class="mt-2 text-sm text-slate-600">Choose hobbies, music, food and travel styles that describe the real you.</p>
+      </div>
+      <div class="card-hover bg-white border border-brand-100 rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 grid place-items-center text-2xl">🧭</div>
+        <h3 class="mt-4 font-semibold text-lg text-brand-900">Share your vibe</h3>
+        <p class="mt-2 text-sm text-slate-600">Tell us your personality, lifestyle and what kind of relationship you want.</p>
+      </div>
+      <div class="card-hover bg-white border border-brand-100 rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 grid place-items-center text-2xl">🤝</div>
+        <h3 class="mt-4 font-semibold text-lg text-brand-900">Get similar matches</h3>
+        <p class="mt-2 text-sm text-slate-600">We introduce you to people whose favourites overlap with yours.</p>
+      </div>
+      <div class="card-hover bg-white border border-brand-100 rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 grid place-items-center text-2xl">💬</div>
+        <h3 class="mt-4 font-semibold text-lg text-brand-900">Start chatting</h3>
+        <p class="mt-2 text-sm text-slate-600">Break the ice instantly over WhatsApp with a shared favourite as your opener.</p>
+      </div>
+    </div>
+
+    <div class="mt-16 rounded-3xl bg-brand-600 text-white px-6 sm:px-12 py-12 text-center relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-56 h-56 bg-white/10 rounded-full"></div>
+      <div class="absolute -left-10 -bottom-16 w-64 h-64 bg-white/10 rounded-full"></div>
+      <h2 class="relative text-3xl font-bold">Ready to meet someone who gets you?</h2>
+      <p class="relative mt-3 text-brand-100 max-w-xl mx-auto">It takes less than two minutes to tell us what you love.</p>
+      <button data-nav="connect" class="relative mt-6 bg-white text-brand-700 font-semibold px-8 py-3.5 rounded-full hover:bg-brand-50 transition">Start Matching</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. DISCOVER / CATALOG ============ -->
+<section id="discover" class="section-view">
+  <div class="bg-ice border-b border-brand-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-brand-950">Discover interest circles</h2>
+      <p class="mt-3 text-slate-600 max-w-2xl">Browse communities of people who share your favourites. Tap "Add to my profile" on anything that feels like you — we'll use it to find your match.</p>
+      <div id="filterTabs" class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Interest categories"></div>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <p id="resultCount" class="text-sm text-slate-500 mb-5"></p>
+    <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ 3. CONNECT / FORM ============ -->
+<section id="connect" class="section-view">
+  <div class="hero-bg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-5 gap-10">
+      <div class="lg:col-span-2">
+        <h2 class="text-3xl sm:text-4xl font-bold text-brand-950">Find your match</h2>
+        <p class="mt-3 text-slate-600">Tell us about you and the favourites you want to share with someone. Your details open as a ready-to-send WhatsApp message.</p>
+
+        <div class="mt-8 bg-white rounded-2xl border border-brand-100 p-5 shadow-sm">
+          <h3 class="font-semibold text-brand-900">Your selected favourites</h3>
+          <div id="selectedChips" class="mt-3 flex flex-wrap gap-2"></div>
+          <p id="noChips" class="text-sm text-slate-500 mt-1">Nothing yet — pick from the dropdown or add from Discover.</p>
+        </div>
+
+        <ul class="mt-6 space-y-3 text-sm text-slate-600">
+          <li class="flex gap-3"><span class="text-brand-600">✔</span> Pick as many favourites as you like</li>
+          <li class="flex gap-3"><span class="text-brand-600">✔</span> Questions adapt to your chosen category</li>
+          <li class="flex gap-3"><span class="text-brand-600">✔</span> Opens directly in WhatsApp — nothing is stored</li>
+        </ul>
+      </div>
+
+      <form id="matchForm" class="lg:col-span-3 bg-white rounded-3xl border border-brand-100 shadow-soft p-6 sm:p-8 space-y-5" novalidate>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="fName" class="block text-sm font-medium text-brand-900 mb-1.5">Your name *</label>
+            <input id="fName" type="text" required placeholder="e.g. Ananya" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="fAge" class="block text-sm font-medium text-brand-900 mb-1.5">Age *</label>
+            <input id="fAge" type="number" min="18" max="99" required placeholder="18+" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="fGender" class="block text-sm font-medium text-brand-900 mb-1.5">I am *</label>
+            <select id="fGender" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white">
+              <option value="">Select</option>
+              <option>Woman</option>
+              <option>Man</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div>
+            <label for="fLooking" class="block text-sm font-medium text-brand-900 mb-1.5">Looking to meet *</label>
+            <select id="fLooking" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white">
+              <option value="">Select</option>
+              <option>Women</option>
+              <option>Men</option>
+              <option>Everyone</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="fCity" class="block text-sm font-medium text-brand-900 mb-1.5">City</label>
+            <input id="fCity" type="text" placeholder="e.g. Chennai" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" />
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-brand-50/70 border border-brand-100 p-5 space-y-4">
+          <h3 class="font-semibold text-brand-900">What do you love?</h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="fCategory" class="block text-sm font-medium text-brand-900 mb-1.5">Category</label>
+              <select id="fCategory" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label for="fInterest" class="block text-sm font-medium text-brand-900 mb-1.5">Favourite</label>
+              <div class="flex gap-2">
+                <select id="fInterest" class="flex-1 min-w-0 rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white"></select>
+                <button type="button" id="addInterestBtn" class="shrink-0 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 rounded-xl transition">Add</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label for="fExtra" id="fExtraLabel" class="block text-sm font-medium text-brand-900 mb-1.5">Tell us more</label>
+            <input id="fExtra" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white" />
+          </div>
+        </div>
+
+        <div>
+          <label for="fGoal" class="block text-sm font-medium text-brand-900 mb-1.5">Relationship goal *</label>
+          <select id="fGoal" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white">
+            <option value="">Select</option>
+            <option>Friendship first</option>
+            <option>Casual dating</option>
+            <option>Serious relationship</option>
+            <option>Long-term commitment</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fAbout" class="block text-sm font-medium text-brand-900 mb-1.5">A little about you</label>
+          <textarea id="fAbout" rows="3" placeholder="Your ideal weekend, a fun fact, your perfect first date…" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label for="fPhone" class="block text-sm font-medium text-brand-900 mb-1.5">WhatsApp number to send to * <span class="font-normal text-slate-500">(with country code)</span></label>
+          <input id="fPhone" type="tel" inputmode="tel" required placeholder="e.g. 919876543210" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" />
+          <p class="mt-1.5 text-xs text-slate-500">Digits only, no + or spaces. Your message opens in WhatsApp for this number.</p>
+        </div>
+
+        <p id="formError" class="hidden text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3" role="alert"></p>
+
+        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 rounded-full shadow-soft transition flex items-center justify-center gap-2">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.1.1.3 0 .5l-.3.4-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+          Send via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. ABOUT ============ -->
+<section id="about" class="section-view">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/moonlit-about/700/560" alt="Friends enjoying a sunset together" class="rounded-3xl shadow-soft w-full object-cover h-80 md:h-[26rem]" onerror="this.onerror=null;this.src=window.FALLBACK_IMG" />
+        <div class="absolute -bottom-5 -right-3 sm:right-6 bg-brand-600 text-white rounded-2xl px-5 py-4 shadow-soft">
+          <p class="font-heading font-bold text-2xl">Love, but make it shared.</p>
+        </div>
+      </div>
+      <div>
+        <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">Our story</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-brand-950">Because common ground is the best first date.</h2>
+        <p class="mt-4 text-slate-600">Moonlit began with a simple idea: the strongest connections start with something you both already adore — the same playlist, the same trail, the same late-night ramen spot. Instead of endless swiping, we help you meet people through the favourites that make you, you.</p>
+        <p class="mt-3 text-slate-600">Every profile is built around hobbies, lifestyle, entertainment, travel, food, goals and career interests, so the conversation flows from the very first message.</p>
+        <ul class="mt-6 space-y-3">
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 grid place-items-center text-xs font-bold">1</span><span><strong class="text-brand-900">Interest-first matching</strong> — similarity over superficial swipes.</span></li>
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 grid place-items-center text-xs font-bold">2</span><span><strong class="text-brand-900">Respectful by design</strong> — adults 18+, clear relationship goals.</span></li>
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 grid place-items-center text-xs font-bold">3</span><span><strong class="text-brand-900">Private</strong> — your details only go where you send them.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="statsGrid" class="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-brand-50 border border-brand-100 rounded-2xl p-6 text-center">
+        <p class="font-heading text-4xl font-extrabold text-brand-700"><span class="counter" data-target="25000">0</span>+</p>
+        <p class="mt-1 text-sm text-slate-600">Members connecting</p>
+      </div>
+      <div class="bg-brand-50 border border-brand-100 rounded-2xl p-6 text-center">
+        <p class="font-heading text-4xl font-extrabold text-brand-700"><span class="counter" data-target="140">0</span>+</p>
+        <p class="mt-1 text-sm text-slate-600">Interest circles</p>
+      </div>
+      <div class="bg-brand-50 border border-brand-100 rounded-2xl p-6 text-center">
+        <p class="font-heading text-4xl font-extrabold text-brand-700"><span class="counter" data-target="8400">0</span>+</p>
+        <p class="mt-1 text-sm text-slate-600">Matches made</p>
+      </div>
+      <div class="bg-brand-50 border border-brand-100 rounded-2xl p-6 text-center">
+        <p class="font-heading text-4xl font-extrabold text-brand-700"><span class="counter" data-target="92">0</span>%</p>
+        <p class="mt-1 text-sm text-slate-600">Say they felt a real spark</p>
+      </div>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-3 gap-6">
+      <div class="card-hover rounded-2xl border border-brand-100 p-6">
+        <h3 class="font-semibold text-brand-900">🌟 Authentic</h3>
+        <p class="mt-2 text-sm text-slate-600">Be honest about what you love. The right person will love it too.</p>
+      </div>
+      <div class="card-hover rounded-2xl border border-brand-100 p-6">
+        <h3 class="font-semibold text-brand-900">🔒 Safe</h3>
+        <p class="mt-2 text-sm text-slate-600">Meet in public places first and never share financial details with new matches.</p>
+      </div>
+      <div class="card-hover rounded-2xl border border-brand-100 p-6">
+        <h3 class="font-semibold text-brand-900">💙 Kind</h3>
+        <p class="mt-2 text-sm text-slate-600">Respect every conversation. Kindness is the best shared interest of all.</p>
+      </div>
+    </div>
+
+    <div class="mt-14 text-center">
+      <button data-nav="connect" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-3.5 rounded-full shadow-soft transition">Find My Match</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-brand-950 text-brand-100 mt-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <p class="font-heading font-bold text-xl text-white">Moon<span class="text-brand-400">lit</span></p>
+    <p class="text-sm text-brand-200 text-center">For adults 18+. Meet safely, stay respectful, and share what you love.</p>
+    <p class="text-xs text-brand-300">&copy; <span id="year"></span> Moonlit. All rights reserved.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-brand-900 text-white text-sm px-5 py-3 rounded-full shadow-soft"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- DATA ---------- */
+  const CATEGORIES = [
+    'Hobbies & Interests',
+    'Lifestyle & Personality',
+    'Entertainment Preferences',
+    'Travel & Adventure',
+    'Food & Dining',
+    'Relationship Goals',
+    'Education & Career Interests'
+  ];
+
+  const EXTRA_QUESTIONS = {
+    'Hobbies & Interests': { label: 'What do you do for fun on a free weekend?', placeholder: 'e.g. Sing karaoke, shoot street photos, play chess' },
+    'Lifestyle & Personality': { label: 'Describe your personality in a few words', placeholder: 'e.g. Calm introvert who loves early morning runs' },
+    'Entertainment Preferences': { label: 'Favourite movie, series, actor or artist?', placeholder: 'e.g. Interstellar, Arijit Singh, Korean dramas' },
+    'Travel & Adventure': { label: 'Your dream destination?', placeholder: 'e.g. Ooty hills, Goa beaches, Ladakh road trip' },
+    'Food & Dining': { label: 'Your go-to comfort food or cafe order?', placeholder: 'e.g. Filter coffee and biryani' },
+    'Relationship Goals': { label: 'What matters most in a partner?', placeholder: 'e.g. Honesty, humour and emotional maturity' },
+    'Education & Career Interests': { label: 'What do you study or work on?', placeholder: 'e.g. Software developer, medical student, startup founder' }
+  };
+
+  const ITEMS = [
+    { id: 1, name: 'Music Lovers Circle', category: 'Hobbies & Interests', detail: '4.2k members', image: 'https://picsum.photos/seed/moon-music/600/400', description: 'Singers, listeners and concert-goers who swap playlists and sing along together.' },
+    { id: 2, name: 'Dance Floor Duo', category: 'Hobbies & Interests', detail: '2.9k members', image: 'https://picsum.photos/seed/moon-dance/600/400', description: 'From classical to salsa — meet partners who love moving to the rhythm.' },
+    { id: 3, name: 'Photography Wanderers', category: 'Hobbies & Interests', detail: '3.1k members', image: 'https://picsum.photos/seed/moon-photo/600/400', description: 'Golden-hour chasers and street photographers who see the world the same way.' },
+    { id: 4, name: 'Book & Chai Readers', category: 'Hobbies & Interests', detail: '1.8k members', image: 'https://picsum.photos/seed/moon-books/600/400', description: 'Bookworms who trade favourite reads over a warm cup of chai.' },
+
+    { id: 5, name: 'Calm Introverts', category: 'Lifestyle & Personality', detail: '3.6k members', image: 'https://picsum.photos/seed/moon-introvert/600/400', description: 'Quiet souls who value deep conversations and cosy nights in.' },
+    { id: 6, name: 'Social Butterflies', category: 'Lifestyle & Personality', detail: '3.3k members', image: 'https://picsum.photos/seed/moon-extrovert/600/400', description: 'Outgoing extroverts who thrive on parties, people and spontaneous plans.' },
+    { id: 7, name: 'Fitness Enthusiasts', category: 'Lifestyle & Personality', detail: '2.7k members', image: 'https://picsum.photos/seed/moon-fitness/600/400', description: 'Gym buddies, yogis and runners who keep each other motivated.' },
+    { id: 8, name: 'Nature Lovers', category: 'Lifestyle & Personality', detail: '2.2k members', image: 'https://picsum.photos/seed/moon-nature/600/400', description: 'Garden strolls, bird watching and weekends spent outdoors.' },
+
+    { id: 9, name: 'Movie Night Crew', category: 'Entertainment Preferences', detail: '5.0k members', image: 'https://picsum.photos/seed/moon-movies/600/400', description: 'Cinema fans who debate favourite actors, directors and genres.' },
+    { id: 10, name: 'Series Binge Buddies', category: 'Entertainment Preferences', detail: '4.4k members', image: 'https://picsum.photos/seed/moon-series/600/400', description: 'One more episode? Find someone who always says yes.' },
+    { id: 11, name: 'Indie & Melody Music', category: 'Entertainment Preferences', detail: '2.4k members', image: 'https://picsum.photos/seed/moon-indie/600/400', description: 'Share favourite songs, artists and live gigs with someone who gets the lyrics.' },
+
+    { id: 12, name: 'Beach Lovers', category: 'Travel & Adventure', detail: '3.8k members', image: 'https://picsum.photos/seed/moon-beach/600/400', description: 'Sand, sunsets and sea breeze — for people who live for the coast.' },
+    { id: 13, name: 'Mountain Explorers', category: 'Travel & Adventure', detail: '3.0k members', image: 'https://picsum.photos/seed/moon-mountain/600/400', description: 'Trekkers and hill-station dreamers chasing the next summit.' },
+    { id: 14, name: 'Solo Travellers', category: 'Travel & Adventure', detail: '2.1k members', image: 'https://picsum.photos/seed/moon-solo/600/400', description: 'Independent explorers looking for a partner to share future adventures.' },
+
+    { id: 15, name: 'Foodies United', category: 'Food & Dining', detail: '4.7k members', image: 'https://picsum.photos/seed/moon-food/600/400', description: 'Street food hunters and restaurant hoppers who plan trips around meals.' },
+    { id: 16, name: 'Coffee Lovers', category: 'Food & Dining', detail: '3.5k members', image: 'https://picsum.photos/seed/moon-coffee/600/400', description: 'First dates over filter coffee, cold brew and cosy cafes.' },
+    { id: 17, name: 'Vegetarian Hearts', category: 'Food & Dining', detail: '2.3k members', image: 'https://picsum.photos/seed/moon-veg/600/400', description: 'Plant-based and vegetarian eaters who love fresh, wholesome meals.' },
+    { id: 18, name: 'Home Cooks', category: 'Food & Dining', detail: '1.9k members', image: 'https://picsum.photos/seed/moon-cooking/600/400', description: 'Cooking enthusiasts who believe the best dates happen in the kitchen.' },
+
+    { id: 19, name: 'Friendship First', category: 'Relationship Goals', detail: '3.2k members', image: 'https://picsum.photos/seed/moon-friends/600/400', description: 'Build a genuine friendship and let things grow naturally.' },
+    { id: 20, name: 'Serious Relationship', category: 'Relationship Goals', detail: '4.1k members', image: 'https://picsum.photos/seed/moon-serious/600/400', description: 'People looking for meaningful, committed partnerships.' },
+    { id: 21, name: 'Long-Term Commitment', category: 'Relationship Goals', detail: '2.5k members', image: 'https://picsum.photos/seed/moon-longterm/600/400', description: 'Ready for a lasting bond with shared values and future plans.' },
+
+    { id: 22, name: 'Students & Learners', category: 'Education & Career Interests', detail: '2.8k members', image: 'https://picsum.photos/seed/moon-students/600/400', description: 'College students and lifelong learners who love growing together.' },
+    { id: 23, name: 'Working Professionals', category: 'Education & Career Interests', detail: '3.4k members', image: 'https://picsum.photos/seed/moon-professionals/600/400', description: 'Busy professionals who understand deadlines, ambition and work-life balance.' },
+    { id: 24, name: 'Entrepreneurs & Creators', category: 'Education & Career Interests', detail: '1.7k members', image: 'https://picsum.photos/seed/moon-founders/600/400', description: 'Founders, freelancers and makers building something of their own.' }
+  ];
+
+  /* ---------- HELPERS ---------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let activeFilter = 'All';
+  const selectedInterests = [];
+  let toastTimer = null;
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* ---------- SPA NAVIGATION ---------- */
+  function showSection(id) {
+    if (!document.getElementById(id)) id = 'home';
+    $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === id));
+    $$('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.nav === id));
+    $('#mobileMenu').classList.add('hidden');
+    $('#menuBtn').setAttribute('aria-expanded', 'false');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    if (id === 'about') runCounters();
+  }
+
+  document.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) { e.preventDefault(); showSection(nav.dataset.nav); }
+  });
+
+  $('#menuBtn').addEventListener('click', () => {
+    const menu = $('#mobileMenu');
+    const open = menu.classList.toggle('hidden') === false;
+    $('#menuBtn').setAttribute('aria-expanded', String(open));
+  });
+
+  /* ---------- CATALOG ---------- */
+  function renderTabs() {
+    const tabs = ['All'].concat(CATEGORIES);
+    $('#filterTabs').innerHTML = tabs.map((c) =>
+      '<button role="tab" data-filter="' + esc(c) + '" class="chip-btn px-4 py-2 rounded-full border border-brand-200 bg-white text-sm font-medium text-brand-800 hover:border-brand-400 transition ' + (c === activeFilter ? 'active' : '') + '">' + esc(c) + '</button>'
+    ).join('');
+  }
+
+  function renderCatalog() {
+    const list = activeFilter === 'All' ? ITEMS : ITEMS.filter((i) => i.category === activeFilter);
+    $('#resultCount').textContent = 'Showing ' + list.length + ' interest circle' + (list.length === 1 ? '' : 's') + (activeFilter === 'All' ? '' : ' in ' + activeFilter);
+    $('#catalogGrid').innerHTML = list.map((item) => {
+      const added = selectedInterests.includes(item.name);
+      return '' +
+      '<article class="card-hover bg-white rounded-2xl overflow-hidden border border-brand-100 flex flex-col">' +
+        '<div class="relative">' +
+          '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" class="w-full h-44 object-cover" onerror="this.onerror=null;this.src=window.FALLBACK_IMG" />' +
+          '<span class="absolute top-3 left-3 bg-white/95 text-brand-700 text-xs font-semibold px-3 py-1 rounded-full">' + esc(item.category) + '</span>' +
+        '</div>' +
+        '<div class="p-5 flex flex-col flex-1">' +
+          '<div class="flex items-start justify-between gap-3">' +
+            '<h3 class="font-semibold text-lg text-brand-900">' + esc(item.name) + '</h3>' +
+            '<span class="text-xs text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full whitespace-nowrap">' + esc(item.detail) + '</span>' +
+          '</div>' +
+          '<p class="mt-2 text-sm text-slate-600 flex-1">' + esc(item.description) + '</p>' +
+          '<button data-add="' + item.id + '" class="mt-4 w-full ' + (added ? 'bg-brand-100 text-brand-700' : 'bg-brand-600 text-white hover:bg-brand-700') + ' text-sm font-semibold py-2.5 rounded-full transition">' + (added ? '✓ Added to my profile' : 'Add to my profile') + '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  $('#filterTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-filter]');
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    renderTabs();
+    renderCatalog();
+  });
+
+  $('#catalogGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    const item = ITEMS.find((i) => i.id === Number(btn.dataset.add));
+    if (!item) return;
+    toggleInterest(item.name);
+    renderCatalog();
+  });
+
+  /* ---------- SELECTED INTERESTS ---------- */
+  function toggleInterest(name) {
+    const idx = selectedInterests.indexOf(name);
+    if (idx > -1) { selectedInterests.splice(idx, 1); toast('Removed "' + name + '"'); }
+    else { selectedInterests.push(name); toast('Added "' + name + '" to your profile'); }
+    renderChips();
+  }
+
+  function renderChips() {
+    const wrap = $('#selectedChips');
+    wrap.innerHTML = selectedInterests.map((n) =>
+      '<span class="inline-flex items-center gap-2 bg-brand-600 text-white text-xs font-medium pl-3 pr-2 py-1.5 rounded-full">' + esc(n) +
+      '<button type="button" data-remove="' + esc(n) + '" aria-label="Remove ' + esc(n) + '" class="w-5 h-5 rounded-full bg-white/20 hover:bg-white/35 grid place-items-center leading-none">&times;</button></span>'
+    ).join('');
+    $('#noChips').classList.toggle('hidden', selectedInterests.length > 0);
+  }
+
+  $('#selectedChips').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-remove]');
+    if (!btn) return;
+    const i = selectedInterests.indexOf(btn.dataset.remove);
+    if (i > -1) selectedInterests.splice(i, 1);
+    renderChips();
+    renderCatalog();
+  });
+
+  /* ---------- FORM: DYNAMIC DROPDOWNS ---------- */
+  function populateCategories() {
+    $('#fCategory').innerHTML = CATEGORIES.map((c) => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('');
+  }
+
+  function updateInterestDropdown() {
+    const cat = $('#fCategory').value;
+    const opts = ITEMS.filter((i) => i.category === cat);
+    $('#fInterest').innerHTML = opts.map((i) => '<option value="' + esc(i.name) + '">' + esc(i.name) + '</option>').join('');
+    const q = EXTRA_QUESTIONS[cat];
+    $('#fExtraLabel').textContent = q.label;
+    $('#fExtra').placeholder = q.placeholder;
+    $('#fExtra').value = '';
+  }
+
+  $('#fCategory').addEventListener('change', updateInterestDropdown);
+
+  $('#addInterestBtn').addEventListener('click', () => {
+    const v = $('#fInterest').value;
+    if (!v) return;
+    if (selectedInterests.includes(v)) { toast('Already in your list'); return; }
+    selectedInterests.push(v);
+    renderChips();
+    renderCatalog();
+    toast('Added "' + v + '"');
+  });
+
+  /* ---------- FORM SUBMIT -> WHATSAPP ---------- */
+  function showError(msg) {
+    const el = $('#formError');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  $('#matchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    $('#formError').classList.add('hidden');
+
+    const name = $('#fName').value.trim();
+    const age = parseInt($('#fAge').value, 10);
+    const gender = $('#fGender').value;
+    const looking = $('#fLooking').value;
+    const city = $('#fCity').value.trim();
+    const goal = $('#fGoal').value;
+    const category = $('#fCategory').value;
+    const extra = $('#fExtra').value.trim();
+    const about = $('#fAbout').value.trim();
+    const phone = $('#fPhone').value.replace(/[\s\-()+]/g, '');
+
+    if (!name) return showError('Please enter your name.');
+    if (!age || age < 18 || age > 99) return showError('You must be 18 or older to use Moonlit.');
+    if (!gender || !looking) return showError('Please tell us who you are and who you want to meet.');
+    if (!goal) return showError('Please choose your relationship goal.');
+    if (selectedInterests.length === 0) return showError('Add at least one favourite so we can find similar people.');
+    if (!/^\d{8,15}$/.test(phone)) return showError('Enter a valid WhatsApp number with country code, digits only (8–15 digits).');
+
+    const lines = [
+      '💙 *Moonlit Match Request*',
+      '',
+      '*Name:* ' + name,
+      '*Age:* ' + age,
+      '*I am:* ' + gender,
+      '*Looking to meet:* ' + looking
+    ];
+    if (city) lines.push('*City:* ' + city);
+    lines.push('*Relationship goal:* ' + goal);
+    lines.push('*Favourites:* ' + selectedInterests.join(', '));
+    if (extra) lines.push('*' + EXTRA_QUESTIONS[category].label + '* ' + extra);
+    if (about) lines.push('*About me:* ' + about);
+    lines.push('', 'Hi! I would love to meet someone who shares these favourites. 😊');
+
+    const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n'));
+    const win = window.open(url, '_blank', 'noopener');
+    if (!win) window.location.href = url;
+    toast('Opening WhatsApp…');
+  });
+
+  /* ---------- COUNTERS ---------- */
+  let countersDone = false;
+  function runCounters() {
+    if (countersDone) return;
+    countersDone = true;
+    $$('.counter').forEach((el) => {
+      const target = Number(el.dataset.target);
+      const duration = 1600;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(target * eased).toLocaleString('en-IN');
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString('en-IN');
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* ---------- INIT ---------- */
+  $('#year').textContent = new Date().getFullYear();
+  renderTabs();
+  renderCatalog();
+  populateCategories();
+  updateInterestDropdown();
+  renderChips();
+  window.addEventListener('hashchange', () => showSection(location.hash.replace('#', '') || 'home'));
+  showSection(location.hash.replace('#', '') || 'home');
+})();
+</script>
+</body>
+</html>
